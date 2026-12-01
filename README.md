@@ -46,7 +46,10 @@ When the simulation finishes, expand the new results folder in the left
 JupyterLab file browser. The most useful file is usually `results.h5`.
 
 To make plots, open **File > New > Notebook**, choose the Python kernel, and
-paste the plotting examples from the
+open `analysis/mkmcxx_results_analysis.ipynb`. Change `RESULTS_FILE` near the
+top to point to your results file, then choose **Run > Run All Cells**. The
+notebook makes the main plots automatically. Alternatively, paste the plotting
+examples from the
 [MKMCXX results and interpretation tutorial](https://www.mkmcxx.nl/tutorials/basic_simulation/#results-plotting-and-interpretation).
 Change only the filename in the examples to point to your results file, for
 example:
