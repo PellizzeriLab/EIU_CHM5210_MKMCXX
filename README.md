@@ -6,10 +6,11 @@ without installing Python or other software. You will use a free
 
 ## 1. Start Binder
 
-1. Open <https://mybinder.org/>.
-2. In **GitHub repository name or URL**, enter:
-   `PellizzeriLab/EIU_CHM5210_MKMCXX`
-3. Click **Launch** and wait for the JupyterLab window to open.
+Open the course Binder launcher directly:
+
+<https://mybinder.org/v2/gh/PellizzeriLab/EIU_CHM5210_MKMCXX/main>
+
+Wait for the JupyterLab window to open.
 
 ## 2. Upload your input file
 
@@ -29,11 +30,14 @@ Open **File > New > Terminal** in JupyterLab, then copy and paste this command.
 Replace `YOUR_FILE.mkx` with the name of your uploaded file:
 
 ```bash
+chmod +x bin/mkmcxx
 ./bin/mkmcxx -i YOUR_FILE.mkx -f
 ```
 
-Press **Enter** and wait for `All done!` (larger examples may take several
-minutes). The input file determines the results folder. For example,
+Press **Enter** after each line and wait for `All done!` (larger examples may
+take several minutes). Binder may not preserve the executable permission when
+it checks out the repository, so the first command fixes the
+`Permission denied` message. The input file determines the results folder. For example,
 `co-ox-simple.mkx` creates `results_co_ox_simple`.
 
 ## 4. View the results
@@ -80,12 +84,7 @@ reaction orders, apparent activation energy, and degree of rate control.
 | `steady-state.mkx` | Direct steady-state calculation |
 | `package-smoke.mkx` | Small test that runs quickly |
 
-These `.mkx` files are for MKMCXX v3. The older `isomerization.inp` file is a
-separate, simpler teaching example and uses a different command:
-
-```bash
-./bin/mkmcxx examples/isomerization.inp
-```
+These `.mkx` files are for MKMCXX v3.
 
 ## If something goes wrong
 

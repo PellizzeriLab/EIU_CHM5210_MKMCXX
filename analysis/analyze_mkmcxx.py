@@ -77,7 +77,7 @@ def main():
     parser.add_argument(
         "--summary",
         action="store_true",
-        help="report only the legacy final and arithmetic mean summary",
+        help="report only the compact final and arithmetic mean summary",
     )
     args = parser.parse_args()
     analysis = summarize(args.trajectory) if args.summary else analyze(args.trajectory)
