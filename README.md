@@ -1,25 +1,95 @@
-# EIU_CHM5210_MKMCXX
+# EIU CHM5210: Run MKMCXX in your browser
 
-Materials for running and analyzing simulations in EIU
-CHM5210 (Bonding and Reactivity) using [MKMCXX](https://www.mkmcxx.nl/). The repository is ready to launch with
-[Binder](https://mybinder.org/); `environment.yml` supplies the only runtime
-dependency, Python.
+This repository lets you run [MKMCXX](https://www.mkmcxx.nl/) simulations
+without installing Python or other software. You will use a free
+[Binder](https://mybinder.org/) computer in your web browser.
 
-## Run the example
+## 1. Start Binder
 
-From a terminal, run:
+1. Open <https://mybinder.org/>.
+2. In **GitHub repository name or URL**, enter:
+   `PellizzeriLab/EIU_CHM5210_MKMCXX`
+3. Click **Launch** and wait for the JupyterLab window to open.
+
+## 2. Upload your input file
+
+In JupyterLab:
+
+1. Click the **Upload files** button (up-arrow) near the top-left.
+2. Choose your MKMCXX input file ending in `.mkx`.
+3. Double-click the uploaded file to check that it is in the main folder.
+
+You can start with one of the prepared files in `examples`, especially
+`examples/co-ox-simple.mkx`. Do not change the `output` folder to a folder
+that already contains results unless you intend to replace those results.
+
+## 3. Run the simulation
+
+Open **File > New > Terminal** in JupyterLab, then copy and paste this command.
+Replace `YOUR_FILE.mkx` with the name of your uploaded file:
 
 ```bash
-./mkmcxx examples/isomerization.inp
-python analysis/analyze_mkmcxx.py trajectory.csv
+./bin/mkmcxx -i YOUR_FILE.mkx -f
 ```
 
-The executable writes a CSV trajectory (the output filename is set by the
-`output` line in the input file), and the analysis script reports the final and
-mean population of each species. The input format is intentionally readable:
-define `steps`, `seed`, `output`, `species NAME COUNT`, and
-`reaction SOURCE -> PRODUCT RATE` lines.
+Press **Enter** and wait for `All done!` (larger examples may take several
+minutes). The input file determines the results folder. For example,
+`co-ox-simple.mkx` creates `results_co_ox_simple`.
 
-To use Binder, open this repository at
-<https://mybinder.org/> and click **Launch**. Run the same commands in a
-terminal or notebook opened in the Binder session.
+## 4. View the results
+
+When the simulation finishes, expand the new results folder in the left
+JupyterLab file browser. The most useful file is usually `results.h5`.
+
+To make plots, open **File > New > Notebook**, choose the Python kernel, and
+paste the plotting examples from the
+[MKMCXX results and interpretation tutorial](https://www.mkmcxx.nl/tutorials/basic_simulation/#results-plotting-and-interpretation).
+Change only the filename in the examples to point to your results file, for
+example:
+
+```python
+import h5py
+import matplotlib.pyplot as plt
+
+with h5py.File("results_co_ox_simple/results.h5", "r") as file:
+    data = file["aggregated/kinetics/concentrations"]
+    values = data[:]
+    labels = data.attrs["column_labels"]
+    for column in range(1, values.shape[1]):
+        label = labels[column].decode() if isinstance(labels[column], bytes) else labels[column]
+        if "*" in label:
+            plt.plot(values[:, 0], values[:, column], "-o", label=label)
+    plt.xlabel("Temperature [K]")
+    plt.ylabel("Surface concentration [-]")
+    plt.grid(linestyle="--")
+    plt.legend()
+    plt.show()
+```
+
+The tutorial also provides ready-to-copy plots for turnover frequency,
+reaction orders, apparent activation energy, and degree of rate control.
+
+## Prepared examples
+
+| File | What it demonstrates |
+| --- | --- |
+| `basic.mkx` | Small CO oxidation temperature sweep |
+| `co-ox-simple.mkx` | Compact CO oxidation example |
+| `co-ox.mkx` | Extended CO oxidation mechanism |
+| `co-methanation.mkx` | CO methanation and TDRC analysis |
+| `steady-state.mkx` | Direct steady-state calculation |
+| `package-smoke.mkx` | Small test that runs quickly |
+
+These `.mkx` files are for MKMCXX v3. The older `isomerization.inp` file is a
+separate, simpler teaching example and uses a different command:
+
+```bash
+./bin/mkmcxx examples/isomerization.inp
+```
+
+## If something goes wrong
+
+- **`No such file`**: check the spelling and capitalization of the filename.
+- **Results already exist**: keep `-f` in the command to allow replacement.
+- **The run is still working**: wait for `All done!`; do not close Binder.
+- **Binder stopped**: relaunch Binder and upload the input file again.
