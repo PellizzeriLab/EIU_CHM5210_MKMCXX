@@ -83,6 +83,7 @@ reaction orders, apparent activation energy, and degree of rate control.
 | `co-methanation.mkx` | CO methanation and TDRC analysis |
 | `steady-state.mkx` | Direct steady-state calculation |
 | `package-smoke.mkx` | Small test that runs quickly |
+| `assignment9_answer_key.mkx` | Instructor model for Assignment 9 |
 
 These `.mkx` files are for MKMCXX v3.
 
