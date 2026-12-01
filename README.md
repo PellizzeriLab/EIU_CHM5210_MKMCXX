@@ -1,7 +1,7 @@
 # EIU_CHM5210_MKMCXX
 
-Materials for running and analyzing kinetic Monte Carlo simulations in EIU
-CHM5210 (Bonding and Reactivity). The repository is ready to launch with
+Materials for running and analyzing simulations in EIU
+CHM5210 (Bonding and Reactivity) using [MKMCXX](https://www.mkmcxx.nl/). The repository is ready to launch with
 [Binder](https://mybinder.org/); `environment.yml` supplies the only runtime
 dependency, Python.
 
