@@ -84,12 +84,7 @@ reaction orders, apparent activation energy, and degree of rate control.
 | `steady-state.mkx` | Direct steady-state calculation |
 | `package-smoke.mkx` | Small test that runs quickly |
 
-These `.mkx` files are for MKMCXX v3. The older `isomerization.inp` file is a
-separate, simpler teaching example and uses a different command:
-
-```bash
-./bin/mkmcxx examples/isomerization.inp
-```
+These `.mkx` files are for MKMCXX v3.
 
 ## If something goes wrong
 
